@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نموذج أتمتة طلبات الشحن — إسلام كرم</title>
+<meta name="description" content="نموذج حي: طلب شحن بيدخل شيت لوحده، إيميل تأكيد فوري، تقرير يومي، ومنع تكرار.">
+<style>
+  :root{--bg:#0e1726;--card:#16233a;--card2:#1c2c47;--line:#2a3c5c;--txt:#e8eef8;--mut:#93a4c0;--ok:#2fbf71;--warn:#e8b84b;--bad:#e2685f;--acc:#4c8dff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:15px;line-height:1.6}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px}
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;flex-wrap:wrap}
+  h1{font-size:22px;margin:0}
+  .sub{color:var(--mut);font-size:13px;margin-top:4px}
+  .badge{background:#1d3a2c;color:#7fe0a6;border:1px solid #2f6b4a;padding:5px 10px;border-radius:999px;font-size:12px;white-space:nowrap}
+  .grid{display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:16px}
+  .grid>*{min-width:0}
+  html,body{max-width:100%;overflow-x:hidden}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+  .card h2{font-size:15px;margin:0 0 12px;color:#cfe0ff;font-weight:600}
+  label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+  input,select{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:9px 11px;font-family:inherit;font-size:14px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  button{cursor:pointer;font-family:inherit;font-size:14px;border-radius:10px;border:1px solid var(--line);padding:11px 14px;background:var(--card2);color:var(--txt)}
+  button.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600;width:100%;margin-top:14px}
+  button.ghost{width:100%;margin-top:8px;color:var(--mut)}
+  button.small{padding:7px 10px;font-size:12.5px}
+  .steps{display:flex;flex-direction:column;gap:8px}
+  .step{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13.5px;color:var(--mut)}
+  .step .dot{width:9px;height:9px;border-radius:50%;background:#40527a;flex:none}
+  .step.on{color:var(--txt);border-color:#3a6fb8}
+  .step.on .dot{background:var(--acc);box-shadow:0 0 0 4px rgba(76,141,255,.15)}
+  .step.done{color:#bfe9d2;border-color:#2f6b4a}
+  .step.done .dot{background:var(--ok)}
+  .step.dup{color:#f3d6a2;border-color:#7a5f24}
+  .step.dup .dot{background:var(--warn)}
+  .step.stop{color:#f0b4ae;border-color:#7a2f24}
+  .step.stop .dot{background:var(--bad)}
+  .log{height:168px;overflow:auto;word-break:break-word;background:#0b1421;border:1px solid var(--line);border-radius:10px;padding:10px;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#9fb4d6;direction:ltr;text-align:left}
+  .log div{margin-bottom:3px}
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .kpi b{display:block;font-size:22px;line-height:1.2}
+  .kpi span{font-size:12px;color:var(--mut)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+  th{color:var(--mut);font-weight:600;font-size:12px}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;border:1px solid}
+  .tag.new{color:#8fd8ff;border-color:#2b5f8a;background:#132a3d}
+  .tag.dup{color:#f3d6a2;border-color:#7a5f24;background:#2a2413}
+  .mail{background:#fff;color:#1b2430;border-radius:10px;padding:14px;font-size:13px}
+  .mail .h{font-weight:700;margin-bottom:8px;color:#0e1726}
+  .mail .m{color:#5b6b80;font-size:12px;margin-bottom:10px}
+  .empty{color:var(--mut);font-size:13px;padding:10px 0}
+  .foot{margin-top:18px;color:var(--mut);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+  .foot b{color:var(--txt)}
+  .warnbox{background:#241f13;border:1px solid #7a5f24;color:#f0d9a8;border-radius:10px;padding:10px 12px;font-size:12.5px;margin-top:10px;display:none}
+  .tscroll{overflow-x:auto}
+  .tscroll table{min-width:560px}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){body{font-size:14.5px}.wrap{padding:14px}.card{padding:13px}.log{font-size:11.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>نموذج أتمتة طلبات الشحن</h1>
+      <div class="sub">إسلام كرم — نموذج حي بيشتغل في المتصفح: طلب بيدخل الشيت لوحده، إيميل تأكيد فوري، تقرير يومي، ومنع تكرار.</div>
+    </div>
+    <div class="badge">نموذج تجريبي — بيانات وهمية</div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><b id="k-recv">0</b><span>طلبات مقبولة</span></div>
+    <div class="kpi"><b id="k-rej">0</b><span>اترفضت لنقص البيانات</span></div>
+    <div class="kpi"><b id="k-uniq">0</b><span>صفوف في الشيت</span></div>
+    <div class="kpi"><b id="k-dup">0</b><span>تكرارات اتمنعت</span></div>
+    <div class="kpi"><b id="k-pend">0</b><span>مستنية رد</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>١) الطلب الجاي (زي ما بيوصل من الفورم أو واتساب)</h2>
+      <label>اسم العميل</label>
+      <input id="f-name" placeholder="مثال: شركة النيل للتجارة">
+      <div class="row2">
+        <div><label>رقم الموبايل</label><input id="f-phone" placeholder="01xxxxxxxxx"></div>
+        <div><label>نوع الشحنة</label>
+          <select id="f-type"><option>بري</option><option>بحري</option><option>جوي</option></select>
+        </div>
+      </div>
+      <div class="row2">
+        <div><label>من</label><input id="f-from" placeholder="الإسكندرية"></div>
+        <div><label>إلى</label><input id="f-to" placeholder="جدة"></div>
+      </div>
+      <div class="row2">
+        <div><label>الوزن (كجم)</label><input id="f-weight" placeholder="1200"></div>
+        <div><label>ملاحظة</label><input id="f-note" placeholder="حاوية 20 قدم"></div>
+      </div>
+      <button class="primary" id="btn-send">استقبل الطلب</button>
+      <button class="ghost small" id="btn-dup">ابعت نفس الطلب تاني (اختبار منع التكرار)</button>
+      <button class="ghost small" id="btn-demo">شغّل خمسة طلبات تجريبية</button>
+      <div class="warnbox" id="warn"></div>
+    </div>
+
+    <div class="card">
+      <h2>٢) اللي بيحصل جوه المسار</h2>
+      <div class="steps">
+        <div class="step" id="s1"><span class="dot"></span>استلام الطلب وتسجيل الوقت</div>
+        <div class="step" id="s2"><span class="dot"></span>تحقق من الحقول الناقصة</div>
+        <div class="step" id="s3"><span class="dot"></span>منع التكرار: نفس الموبايل ونفس الخط ونفس نوع الشحنة</div>
+        <div class="step" id="s4"><span class="dot"></span>تسجيل صف في الشيت</div>
+        <div class="step" id="s5"><span class="dot"></span>إيميل تأكيد فوري للعميل</div>
+        <div class="step" id="s6"><span class="dot"></span>تحديث التقرير اليومي</div>
+      </div>
+      <h2 style="margin-top:16px">سجل التشغيل</h2>
+      <div class="log" id="log"><div>جاهز. ابعت طلب وشوف الخطوات.</div></div>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-top:16px">
+    <div class="card" style="grid-column:1/-1">
+      <h2>٣) الشيت (كل صف = طلب واحد، والتكرار مبيضيفش صف)</h2>
+      <div class="tscroll">
+      <table>
+        <thead><tr><th>#</th><th>الوقت</th><th>العميل</th><th>الموبايل</th><th>النوع</th><th>الخط</th><th>الوزن</th><th>الحالة</th></tr></thead>
+        <tbody id="sheet"><tr><td colspan="8" class="empty">لسه مفيش صفوف.</td></tr></tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-top:16px">
+    <div class="card">
+      <h2>٤) التقرير اليومي</h2>
+      <div id="report" class="empty">هيتولد بعد أول طلب.</div>
+    </div>
+    <div class="card">
+      <h2>٥) إيميل التأكيد اللي العميل بيستلمه فورًا</h2>
+      <div id="mail" class="empty">لسه مفيش إيميل.</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <b>إسلام كرم</b> — jamesronaldo4711@gmail.com<br>
+    ده نموذج للمنطق نفسه على بيانات وهمية بتتمسح مع تحديث الصفحة. مفيش أي بيانات عميل حقيقية هنا، ومفيش سيرفر ولا حساب مطلوب. النسخة الحقيقية بتتركب على حقول الفورم بتاعتكم وبتتشغل على بياناتكم.
+  </div>
+</div>
+
+<script>
+(function(){
+  var D=260;
+  var state={recv:0,rej:0,uniq:0,dup:0,rows:[],seen:{},pending:0,byType:{بري:0,بحري:0,جوي:0}};
+  var el=function(id){return document.getElementById(id)};
+  var steps=['s1','s2','s3','s4','s5','s6'];
+  function now(){var d=new Date();return d.toLocaleTimeString('ar-EG',{hour12:false})}
+  function log(m,cls){var d=document.createElement('div');d.textContent='['+now()+'] '+m;if(cls)d.style.color=cls;var box=el('log');if(box.firstChild&&box.firstChild.textContent.indexOf('جاهز')===0)box.innerHTML='';box.appendChild(d);box.scrollTop=box.scrollHeight}
+  function reset(){steps.forEach(function(s){el(s).className='step'})}
+  function mark(s,cls){el(s).className='step '+(cls||'on')}
+  function kpis(){el('k-recv').textContent=state.recv;el('k-rej').textContent=state.rej;el('k-uniq').textContent=state.uniq;el('k-dup').textContent=state.dup;el('k-pend').textContent=state.pending}
+  function readForm(){return{name:el('f-name').value.trim(),phone:el('f-phone').value.replace(/\D/g,''),type:el('f-type').value,from:el('f-from').value.trim(),to:el('f-to').value.trim(),weight:el('f-weight').value.trim(),note:el('f-note').value.trim()}}
+  function mask(p){return p?p.slice(0,3)+'****'+p.slice(-3):'—'}
+  function renderSheet(){
+    var tb=el('sheet');
+    if(!state.rows.length){tb.innerHTML='<tr><td colspan="8" class="empty">لسه مفيش صفوف.</td></tr>';return}
+    tb.innerHTML=state.rows.map(function(r,i){
+      return '<tr><td>'+(i+1)+'</td><td>'+r.time+'</td><td>'+r.name+'</td><td>'+mask(r.phone)+'</td><td>'+r.type+'</td><td>'+r.from+' ← '+r.to+'</td><td>'+(r.weight||'—')+'</td><td>'+r.status+'</td></tr>'
+    }).join('');
+  }
+  function renderReport(){
+    var t=state.byType;
+    el('report').className='';
+    el('report').innerHTML='<table><tbody>'+
+      '<tr><td>طلبات مقبولة</td><td><b>'+state.recv+'</b></td></tr>'+
+      '<tr><td>اترفضت لنقص البيانات</td><td><b>'+state.rej+'</b></td></tr>'+
+      '<tr><td>صفوف في الشيت</td><td><b>'+state.uniq+'</b></td></tr>'+
+      '<tr><td>تكرارات اتمنعت</td><td><b>'+state.dup+'</b></td></tr>'+
+      '<tr><td>بري / بحري / جوي</td><td>'+t['بري']+' / '+t['بحري']+' / '+t['جوي']+'</td></tr>'+
+      '<tr><td>مستنية رد</td><td>'+state.pending+'</td></tr>'+
+      '</tbody></table>';
+  }
+  function renderMail(r){
+    el('mail').className='';
+    el('mail').innerHTML='<div class="mail"><div class="h">تم استلام طلبك — شحن '+r.type+' '+r.from+' ← '+r.to+'</div>'+
+      '<div class="m">إلى: '+r.name+' — رد تلقائي فوري، مش محتاج ترد عليه</div>'+
+      'أهلاً '+r.name+'،<br>استلمنا طلبك ورقمه <b>#'+(state.uniq)+'</b>، وسجّلناه في الشيت فورًا.<br>'+
+      'نوع الشحنة: '+r.type+' — الخط: '+r.from+' ← '+r.to+(r.weight?' — الوزن: '+r.weight+' كجم':'')+'<br>'+
+      'هيتواصل معاك مسؤول الشحن خلال ساعات العمل بعرض السعر.<br><br>لو محتاج تضيف حاجة، رد على الإيميل ده وهتلاقي الطلب مسجل عندنا.</div>';
+  }
+  function clearForm(){['f-name','f-phone','f-from','f-to','f-weight','f-note'].forEach(function(id){el(id).value=''})}
+  function submit(forceDup){
+    var f=readForm();
+    reset();
+    if(!f.name||!f.phone||!f.from||!f.to){
+      state.rej++;kpis();
+      var w=el('warn');w.style.display='block';
+      w.textContent='مرفوض: ناقص '+( !f.name?'اسم العميل ':'')+(!f.phone?'الموبايل ':'')+(!f.from?'«من» ':'')+(!f.to?'«إلى»':'')+'— مفيش صف بيتسجل قبل ما البيانات تكتمل.';
+      mark('s1','done');mark('s2','stop');
+      log('validate: مرفوض — بيانات ناقصة، مفيش صف اتسجل','#e2685f');
+      renderReport();
+      return;
+    }
+    el('warn').style.display='none';
+    state.recv++;kpis();
+    mark('s1');log('webhook: طلب جديد من '+f.name+' ('+f.type+')');
+    setTimeout(function(){
+      mark('s2','done');log('validate: كل الحقول موجودة');
+      setTimeout(function(){
+        var key=f.phone+'|'+f.from+'|'+f.to+'|'+f.type;
+        var isDup=!!state.seen[key];
+        if(isDup){
+          state.dup++;kpis();
+          mark('s3','dup');log('dedupe: نفس الموبايل والخط ونوع الشحنة اتسجلوا قبل كده — اتربط بالطلب #'+state.seen[key]+' ومفيش صف جديد','#e8b84b');
+          state.rows[state.seen[key]-1].status='<span class="tag dup">اتكرر — مربوط</span>';
+          renderSheet();renderReport();
+          setTimeout(function(){reset();kpis()},900);
+          return;
+        }
+        mark('s3','done');log('dedupe: مفيش تكرار — كمّل');
+        setTimeout(function(){
+          state.uniq++;state.byType[f.type]=(state.byType[f.type]||0)+1;state.pending++;
+          state.seen[key]=state.uniq;
+          state.rows.push({time:now(),name:f.name,phone:f.phone,type:f.type,from:f.from,to:f.to,weight:f.weight,status:'<span class="tag new">جديد</span>'});
+          mark('s4','done');log('sheet: اتحفظ صف #'+state.uniq);
+          renderSheet();kpis();
+          setTimeout(function(){
+            mark('s5','done');log('mail: إيميل تأكيد اتبعت لـ'+f.name);
+            renderMail(f);
+            setTimeout(function(){
+              mark('s6','done');log('report: التقرير اليومي اتحدث');
+              renderReport();kpis();clearForm();
+            },D);
+          },D);
+        },D);
+      },D);
+    },D);
+  }
+  el('btn-send').onclick=function(){submit(false)};
+  el('btn-dup').onclick=function(){
+    if(!state.rows.length){log('محتاج طلب واحد الأول عشان نختبر التكرار','#e2685f');return}
+    var r=state.rows[0];
+    el('f-name').value=r.name;el('f-phone').value=r.phone;el('f-type').value=r.type;el('f-from').value=r.from;el('f-to').value=r.to;el('f-weight').value=r.weight;
+    submit(true);
+  };
+  el('btn-demo').onclick=function(){
+    var d=[['مؤسسة الدلتا للتجارة','01001234567','بحري','الإسكندرية','جدة','8400'],['شركة النور للاستيراد','01112223344','جوي','القاهرة','دبي','45'],['مصنع الشرق للأثاث','01223334455','بري','دمياط','الرياض','1200'],['مؤسسة الدلتا للتجارة','01001234567','بحري','الإسكندرية','جدة','8400'],['شركة البحر الأحمر','01098765432','بحري','السخنة','العقبة','16000']];
+    var i=0;(function next(){
+      if(i>=d.length)return;
+      var x=d[i++];el('f-name').value=x[0];el('f-phone').value=x[1];el('f-type').value=x[2];el('f-from').value=x[3];el('f-to').value=x[4];el('f-weight').value=x[5];
+      submit(false);setTimeout(next, D?1900:5);
+    })();
+  };
+  kpis();
+  if(/demo=1/.test(location.search)){ D=0; setTimeout(function(){el('btn-demo').click()},10); }
+})();
+</script>
+</body>
+</html>
